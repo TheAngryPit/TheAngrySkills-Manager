@@ -16,7 +16,7 @@
     "inventory:fixture": "npm run build && ./bin/theangry-skills inventory --json --source-manifest theangryskills-local=tests/fixtures/source-catalogs/theangryskills-local.json --native-security-evidence tests/fixtures/native-security/npx-security.json --codex-root tests/fixtures/basic/codex --agents-root tests/fixtures/basic/shared --claude-root tests/fixtures/basic/claude --project-root tests/fixtures/basic/project --plugin-root tests/fixtures/basic/plugin-cache --custom-root sandbox=tests/fixtures/basic/custom"
   },
   "devDependencies": {
-    "@types/node": "26.4.0",
+    "@types/node": "26.6.11",
     "oxc-parser": "0.161.0",
     "oxlint": "1.96.0",
     "typescript": "7.0.2"
