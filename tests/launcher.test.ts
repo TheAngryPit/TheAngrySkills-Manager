@@ -7,7 +7,7 @@ import test from "node:test";
 
 const repoRoot = process.cwd();
 
-for (const [command, target] of [["thehivecomb", "thehivecomb"], ["comb", "thehivecomb"], ["theangry-skills", "theangry-skills"]] as const) {
+for (const [command, target] of [["thehivecomb", "thehivecomb"], ["theangry-skills", "theangry-skills"]] as const) {
   test(`${command} runs through a symlink in another folder, as a package manager installs it`, async () => {
     const binDir = await fs.mkdtemp(path.join(os.tmpdir(), "thehivecomb-launcher-"));
     try {

@@ -1,6 +1,6 @@
 # TheHiveComb
 
-**One skill library for every agent you run.** Formerly TheAngrySkills: the old `theangry-skills` command still works, and `thehivecomb` (or `comb`) is the new one.
+**One skill library for every agent you run.** Formerly TheAngrySkills: the old `theangry-skills` command still works, and `thehivecomb` is the new one.
 
 Having a skill installed doesn’t mean your agent will look for it. TheHiveComb gives Claude Code, Codex, OpenClaw, and Hermes a local skill vault their agents can search and load from on demand. An optional hint can suggest a skill before an agent answers.
 

@@ -6,7 +6,6 @@
   "type": "module",
   "bin": {
     "thehivecomb": "./bin/thehivecomb",
-    "comb": "./bin/thehivecomb",
     "theangry-skills": "./bin/theangry-skills"
   },
   "scripts": {
