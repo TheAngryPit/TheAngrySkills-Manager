@@ -1,6 +1,5 @@
 #!/usr/bin/env sh
 set -eu
 
-SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-exec node "$SCRIPT_DIR/../dist/src/cli.js" "$@"
-
+SCRIPT=$(node -e 'process.stdout.write(require("node:fs").realpathSync(process.argv[1]))' "$0")
+exec node "$(dirname -- "$SCRIPT")/../dist/src/cli.js" "$@"
