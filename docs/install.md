@@ -32,6 +32,13 @@ npm ci --ignore-scripts && npm run build
 
 The build must exit successfully. Run the rest from the checkout and keep it in place: the login service runs the built CLI from this folder.
 
+The guide runs the CLI as `./bin/thehivecomb`. To have `thehivecomb` and `comb` on your PATH as well, run `npm link` in the checkout. If you linked this checkout before it was renamed from TheAngrySkills, remove the old link first, or `npm link` stops with `EEXIST`:
+
+```sh
+npm unlink -g theangryskills-manager &&
+npm link
+```
+
 ## 2. Start the local TheHiveComb gateway
 
 ```sh
