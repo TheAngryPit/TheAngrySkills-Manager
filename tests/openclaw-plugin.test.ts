@@ -221,7 +221,7 @@ test('a stopped gateway is a clear error that says what to start', async () => {
   await withPlugin(async ({ tools, stopGateway, uses }) => {
     await stopGateway();
     await assert.rejects(tools.vault_load!.execute('c', { name: 'alpha-design' }), (error: Error) => {
-      assert.match(error.message, /Cannot reach the TheAngrySkills gateway/);
+      assert.match(error.message, /Cannot reach the TheHiveComb gateway/);
       assert.match(error.message, /Start the local gateway using the macOS install guide [(]docs\/install[.]md[)]/);
       return true;
     });

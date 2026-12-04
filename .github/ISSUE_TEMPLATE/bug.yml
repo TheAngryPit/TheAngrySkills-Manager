@@ -1,5 +1,5 @@
 name: Bug report
-description: Report unexpected behavior in TheAngrySkills.
+description: Report unexpected behavior in TheHiveComb.
 title: "Bug: "
 body:
   - type: markdown
@@ -29,6 +29,6 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Include the TheAngrySkills version or commit, OS, Node version, and host and version if relevant.
+      description: Include the TheHiveComb version or commit, OS, Node version, and host and version if relevant.
     validations:
       required: true

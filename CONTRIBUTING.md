@@ -1,4 +1,4 @@
-# Contributing to TheAngrySkills
+# Contributing to TheHiveComb
 
 ## Before you start
 

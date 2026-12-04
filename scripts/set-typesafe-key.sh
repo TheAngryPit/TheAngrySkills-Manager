@@ -5,10 +5,10 @@ set -eu
 umask 077
 
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-cli="$repo_dir/bin/theangry-skills"
+cli="$repo_dir/bin/thehivecomb"
 gateway_dir=${GATEWAY_DIR:-"$HOME/.theangryskills/gateway"}
 [ -f "$repo_dir/dist/src/gateway/hint.js" ] || {
-  printf '%s\n' 'Build TheAngrySkills first: npm run build' >&2
+  printf '%s\n' 'Build TheHiveComb first: npm run build' >&2
   exit 1
 }
 

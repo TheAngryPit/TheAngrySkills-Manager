@@ -1,6 +1,6 @@
-# TheAngrySkills for OpenClaw
+# TheHiveComb for OpenClaw
 
-An OpenClaw plugin that gives agents four native tools over the operator's skill vault, served by the local TheAngrySkills gateway:
+An OpenClaw plugin that gives agents four native tools over the operator's skill vault, served by the local TheHiveComb gateway:
 
 | Tool | Does |
 |---|---|
@@ -20,7 +20,7 @@ in it.
 
 ## Install
 
-Use the [OpenClaw section of the macOS install guide](../../docs/install.md#openclaw), after completing its earlier gateway and vault steps. The guide covers the default OpenClaw profile and checks both gateways. It starts TheAngrySkills on loopback; the installer writes the plugin’s `gatewayUrl` as `http://127.0.0.1:4791/mcp` by default, or uses the port you set in the guide.
+Use the [OpenClaw section of the macOS install guide](../../docs/install.md#openclaw), after completing its earlier gateway and vault steps. The guide covers the default OpenClaw profile and checks both gateways. It starts TheHiveComb on loopback; the installer writes the plugin’s `gatewayUrl` as `http://127.0.0.1:4791/mcp` by default, or uses the port you set in the guide.
 
 The installer links a local copy of this plugin and accepts its declared conversation-read capability. Review the plugin before installing it: that capability lets its `before_prompt_build` hook read your message when hints are enabled. The installer configures the MCP endpoint (`gatewayUrl`), the path to the harness token file (`tokenFile`), and the vault folder (`vaultRoot`). The token file is private (mode `0600`); the token itself is not put in the plugin config. The plugin rereads the file on each call.
 
@@ -32,9 +32,9 @@ With hints enabled, `plugins.entries.theangry-skills.config.hintSource` chooses 
 
 | Value | Who decides |
 | --- | --- |
-| `gateway` | The local TheAngrySkills gateway alone. Use the guide’s optional TypeSafe setup. |
+| `gateway` | The local TheHiveComb gateway alone. Use the guide’s optional TypeSafe setup. |
 | `native` | OpenClaw’s decision model alone. It uses OpenClaw’s configured provider and does not fall back to TypeSafe. |
-| `auto` (plugin default) | OpenClaw’s decision model first, then the TheAngrySkills gateway if the native path is unavailable or fails. |
+| `auto` (plugin default) | OpenClaw’s decision model first, then the TheHiveComb gateway if the native path is unavailable or fails. |
 
 A model call can receive prompt text, part of the previous assistant reply, skill names and descriptions, and excerpts from shortlisted skills. This can happen even when the hook gives no hint, and calls may count toward the chosen provider’s usage. Vault files stay local as a collection; anything an agent loads or reads into context can reach the host’s model provider independently of hints.
 
@@ -58,7 +58,7 @@ take skills away, and one the gateway cannot read shows nothing. Skill requireme
 To inspect the per-agent skill lists, use `v2 gateway assign` from the checkout and setup terminal used in the install guide:
 
 ```sh
-./bin/theangry-skills v2 gateway assign --json --gateway-dir "$GATEWAY_DIR" --harness openclaw --vault-root "$VAULT_ROOT" --openclaw-bin "$OPENCLAW_BIN" --action show
+./bin/thehivecomb v2 gateway assign --json --gateway-dir "$GATEWAY_DIR" --harness openclaw --vault-root "$VAULT_ROOT" --openclaw-bin "$OPENCLAW_BIN" --action show
 ```
 
 The same command accepts `give`, `take`, `inherit`, and `undo` as actions. For example, on a host with fictional agents `agent-alpha` and `agent-beta`, you could take `meeting-checklist` from the first and give it to the second. Use your actual agent IDs and skill names with `--agent` and `--skill`. `assign` changes the list through OpenClaw’s own `config set` and `config unset`, not by editing `openclaw.json` directly.
@@ -119,5 +119,5 @@ keeps its lock, its updates and its checks. The manager does not move the skill 
 ## When something is wrong
 
 - **Token file missing, unreadable, or refused:** The tool error tells you which check failed. Don’t print or share the token. Check that the installer’s `tokenFile` still points at the private file it created. Use the [guide](../../docs/install.md#openclaw) to uninstall and reconnect if the enrollment needs replacing.
-- **TheAngrySkills gateway unreachable:** Return to [step 2 of the guide](../../docs/install.md#2-start-the-local-theangryskills-gateway) and use the same gateway folder and port as the install. Check `"listening":true`.
+- **TheHiveComb gateway unreachable:** Return to [step 2 of the guide](../../docs/install.md#2-start-the-local-thehivecomb-gateway) and use the same gateway folder and port as the install. Check `"listening":true`.
 - **OpenClaw Gateway reachable but vault tools unavailable:** Check that the plugin is enabled and follow the guide’s fresh-session `vault_search` check. For `not_found`, check the vault path and the agent’s allowlist.

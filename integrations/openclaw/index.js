@@ -208,8 +208,8 @@ async function rpcCall(config, method, params, signal = AbortSignal.timeout(requ
   } catch (error) {
     const timedOut = error?.name === "TimeoutError";
     throw new VaultError(timedOut
-      ? `The TheAngrySkills gateway at ${config.gatewayUrl} did not answer within ${requestTimeoutMs / 1000}s. ${startHint}`
-      : `Cannot reach the TheAngrySkills gateway at ${config.gatewayUrl}. ${startHint}`);
+      ? `The TheHiveComb gateway at ${config.gatewayUrl} did not answer within ${requestTimeoutMs / 1000}s. ${startHint}`
+      : `Cannot reach the TheHiveComb gateway at ${config.gatewayUrl}. ${startHint}`);
   }
   if (response.status === 401 || response.status === 403) {
     throw new VaultError(`The gateway refused the token in ${config.tokenFile} (HTTP ${response.status}). Re-enroll this harness and write the new token there.`);
@@ -409,7 +409,7 @@ async function usageReport(api, config, params, view) {
 
 export default {
   id,
-  name: "TheAngrySkills vault",
+  name: "TheHiveComb",
   description: "Search and load skills from the operator's vault through the local gateway.",
   register(api) {
     api.registerTool(
