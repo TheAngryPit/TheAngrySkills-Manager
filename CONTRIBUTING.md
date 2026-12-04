@@ -45,3 +45,4 @@ From the public checkout, run the portable suite in Bash after building. It uses
 ## Review and merge
 
 Include the commands you ran, their relevant output, and a linked issue in the pull request. Never paste credentials or private logs. Submit outside contributions from a fork. Once the repository’s fork approval policy is enabled, GitHub holds those workflow runs from outside contributors until an authorized maintainer approves them. Workflow approval is not code review: a maintainer must also approve the pull request before it can merge, and **Can this merge?** must pass. Maintainer PRs are merged by the maintainer. The maintainer uses the ruleset bypass for their own PRs, not for outside contributions.
+<!-- fork PR rules check, not for merge -->
