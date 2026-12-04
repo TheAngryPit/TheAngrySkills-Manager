@@ -1,4 +1,4 @@
-# Install TheAngrySkills on macOS
+# Install TheHiveComb on macOS
 
 Use Terminal in your logged-in macOS desktop session, as yourself and without sudo. The steps start one local service and connect one host. Start with vault access alone, or opt in to an external decision provider for automatic hints. Check the result at each step before moving on.
 
@@ -25,19 +25,19 @@ In either mode, your host’s model provider may receive anything the agent load
 ## 1. Get the code and build
 
 ```sh
-git clone https://github.com/TheAngryPit/TheAngrySkills-Manager.git &&
-cd TheAngrySkills-Manager &&
+git clone https://github.com/TheAngryPit/TheHiveComb.git &&
+cd TheHiveComb &&
 npm ci --ignore-scripts && npm run build
 ```
 
 The build must exit successfully. Run the rest from the checkout and keep it in place: the login service runs the built CLI from this folder.
 
-## 2. Start the local TheAngrySkills gateway
+## 2. Start the local TheHiveComb gateway
 
 ```sh
 export GATEWAY_DIR="$HOME/.theangryskills/gateway"
 PORT=${PORT:-4791}
-./bin/theangry-skills v2 gateway autostart --gateway-dir "$GATEWAY_DIR" --port "$PORT" --json --apply
+./bin/thehivecomb v2 gateway autostart --gateway-dir "$GATEWAY_DIR" --port "$PORT" --json --apply
 ```
 
 Autostart registers the login service with launchd and starts it on `127.0.0.1`. Continue only on exit 0 with `"status":"ok"` and `"listening":true`. If the gateway never starts listening, autostart exits non-zero; use the `log` path in the response to diagnose the startup failure. The login job can still be registered. If the port is in use, set `PORT` to a free port, rerun autostart and keep that value for step 5. This guide assumes a first install, not a move to a new port after connecting a host.
@@ -90,7 +90,7 @@ Pick one or more sections. Keep using the same terminal for the folder and port 
 ### Claude Code
 
 ```sh
-./bin/theangry-skills v2 gateway install --target claude --claude-bin "$(command -v claude)" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply
+./bin/thehivecomb v2 gateway install --target claude --claude-bin "$(command -v claude)" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply
 claude mcp list
 ```
 
@@ -99,13 +99,13 @@ This registers the user-level HTTP MCP server `theangry-skills` and adds a route
 Uninstall:
 
 ```sh
-./bin/theangry-skills v2 gateway uninstall --target claude --claude-bin "$(command -v claude)" --gateway-dir "$GATEWAY_DIR" --json
+./bin/thehivecomb v2 gateway uninstall --target claude --claude-bin "$(command -v claude)" --gateway-dir "$GATEWAY_DIR" --json
 ```
 
 ### Codex
 
 ```sh
-./bin/theangry-skills v2 gateway install --target codex --codex-bin "$(command -v codex)" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply
+./bin/thehivecomb v2 gateway install --target codex --codex-bin "$(command -v codex)" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply
 ```
 
 This adds the `theangry-skills` MCP server to Codex’s `config.toml`, installs the `theangry-skills-router` skill, and appends one `UserPromptSubmit` hook to `hooks.json` in your Codex home. It creates `hooks.json` if needed and leaves your other hooks in order.
@@ -115,14 +115,14 @@ If you opted in to gateway hints, open `/hooks` in Codex and find the new `UserP
 Uninstall removes the hook entry it added only if it is unchanged and unambiguous. It leaves your other hooks alone. Check `kept` even if the command reports `"status":"ok"`. If an edited or duplicated hook was left behind, review it in `/hooks` before treating the uninstall as complete.
 
 ```sh
-./bin/theangry-skills v2 gateway uninstall --target codex --codex-bin "$(command -v codex)" --gateway-dir "$GATEWAY_DIR" --json
+./bin/thehivecomb v2 gateway uninstall --target codex --codex-bin "$(command -v codex)" --gateway-dir "$GATEWAY_DIR" --json
 ```
 
 ### OpenClaw
 
 Run this on the Mac that runs your OpenClaw Gateway. If you haven’t set one up, follow [OpenClaw’s Getting Started guide](https://docs.openclaw.ai/start/getting-started). The commands here assume the default local OpenClaw profile and config in the same terminal, without custom state or config overrides. Don’t use them against a different profile by accident.
 
-Restart **OpenClaw’s** Gateway (not the TheAngrySkills gateway) and verify that it answers RPC before installing the plugin:
+Restart **OpenClaw’s** Gateway (not the TheHiveComb gateway) and verify that it answers RPC before installing the plugin:
 
 ```sh
 OPENCLAW_BIN=$(command -v openclaw) &&
@@ -135,7 +135,7 @@ Continue only if the status check succeeds and reports a successful RPC probe. R
 The installer copies and links a local plugin, sets its gateway URL and vault path, and points it at a private token file. It accepts the local plugin’s conversation-read capability, which the hint hook uses to read prompts when enabled. Review the [plugin files](../integrations/openclaw/) before applying the install. Stop at any error; don’t send prompts in OpenClaw until you’ve chosen the hint setting and verified the restart.
 
 ```sh
-./bin/theangry-skills v2 gateway install --target openclaw --openclaw-bin "$OPENCLAW_BIN" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply
+./bin/thehivecomb v2 gateway install --target openclaw --openclaw-bin "$OPENCLAW_BIN" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply
 ```
 
 For **vault only**, turn off the plugin’s hint:
@@ -165,7 +165,7 @@ The final status check verifies the OpenClaw Gateway is reachable again, not tha
 Uninstall, then restart OpenClaw to unload the plugin from the running Gateway:
 
 ```sh
-./bin/theangry-skills v2 gateway uninstall --target openclaw --openclaw-bin "$OPENCLAW_BIN" --gateway-dir "$GATEWAY_DIR" --json &&
+./bin/thehivecomb v2 gateway uninstall --target openclaw --openclaw-bin "$OPENCLAW_BIN" --gateway-dir "$GATEWAY_DIR" --json &&
 "$OPENCLAW_BIN" gateway restart &&
 "$OPENCLAW_BIN" gateway status --require-rpc
 ```
@@ -173,7 +173,7 @@ Uninstall, then restart OpenClaw to unload the plugin from the running Gateway:
 ### Hermes (vault only)
 
 ```sh
-./bin/theangry-skills v2 gateway install --target hermes --hermes-bin "$(command -v hermes)" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply &&
+./bin/thehivecomb v2 gateway install --target hermes --hermes-bin "$(command -v hermes)" --gateway-dir "$GATEWAY_DIR" --vault-root "$VAULT_ROOT" --port "$PORT" --json --apply &&
 hermes mcp test theangry-skills
 ```
 
@@ -182,12 +182,12 @@ This registers an HTTP MCP connection and adds the router skill, without a promp
 Uninstall:
 
 ```sh
-./bin/theangry-skills v2 gateway uninstall --target hermes --hermes-bin "$(command -v hermes)" --gateway-dir "$GATEWAY_DIR" --json
+./bin/thehivecomb v2 gateway uninstall --target hermes --hermes-bin "$(command -v hermes)" --gateway-dir "$GATEWAY_DIR" --json
 ```
 
 ### Verify a vault load
 
-In a fresh session, ask the agent to find and load `meeting-checklist` from TheAngrySkills, or name a known skill in your own vault. Look for a successful MCP `load` (Claude Code, Codex or Hermes) or `vault_load` (OpenClaw) returning the named skill. This works without hints and verifies access, not automatic selection.
+In a fresh session, ask the agent to find and load `meeting-checklist` from TheHiveComb, or name a known skill in your own vault. Look for a successful MCP `load` (Claude Code, Codex or Hermes) or `vault_load` (OpenClaw) returning the named skill. This works without hints and verifies access, not automatic selection.
 
 ### Check the prompt path
 
@@ -198,7 +198,7 @@ This check is for Claude Code, Codex, or OpenClaw with the **TypeSafe gateway hi
 
    ```sh
    HINT_HOST=codex
-   ./bin/theangry-skills v2 gateway hint --gateway-dir "$GATEWAY_DIR" --json --action stats --host "$HINT_HOST" --trigger user --days 1
+   ./bin/thehivecomb v2 gateway hint --gateway-dir "$GATEWAY_DIR" --json --action stats --host "$HINT_HOST" --trigger user --days 1
    ```
 
    In a fresh host session, with no other prompts running on that host, send:
@@ -214,21 +214,21 @@ This check is for Claude Code, Codex, or OpenClaw with the **TypeSafe gateway hi
 - **Only the generic vault reminder:** In Claude Code and Codex, the hook falls back to this reminder when it cannot get a hint. The key may be missing or invalid, or the local service may be down. In OpenClaw, a failed hint can leave only the plugin’s usual vault guidance. Check the key setup without printing the key:
 
   ```sh
-  ./bin/theangry-skills v2 gateway hint --gateway-dir "$GATEWAY_DIR" --json --action show
+  ./bin/thehivecomb v2 gateway hint --gateway-dir "$GATEWAY_DIR" --json --action show
   ```
 
   If it says `hint_not_configured` and you want gateway hints, run the key helper from step 3. That result is normal for a fresh vault-only setup. You can also rerun the helper to replace an invalid key and test the new one. A quiet turn is normal when the prompt does not fit a skill.
 
 - **MCP server shows as failed:** Rerun the `autostart` command from step 2. Check for `"listening":true`, then start a new host session. If the service still fails, read `gateway.log` in the gateway folder. If the service is listening but Claude Code still reports a failure, check it with `claude mcp list`. Use the same gateway folder for setup, install, and uninstall. Don’t share host config files: they can contain credentials.
 
-- **Codex asks to trust the hook, or no hint appears:** If you only want vault access, leave the hook untrusted. If you enabled gateway hints, Codex will not run an untrusted hook. Open `/hooks`, review the TheAngrySkills `UserPromptSubmit` command, and trust that entry if it matches the install above. Open a fresh session and try the sample prompt again. If there is still no hint, check the key and gateway as described above.
+- **Codex asks to trust the hook, or no hint appears:** If you only want vault access, leave the hook untrusted. If you enabled gateway hints, Codex will not run an untrusted hook. Open `/hooks`, review the TheHiveComb `UserPromptSubmit` command, and trust that entry if it matches the install above. Open a fresh session and try the sample prompt again. If there is still no hint, check the key and gateway as described above.
 
 ## Stop the local service
 
 Uninstall the hosts you connected, then run:
 
 ```sh
-./bin/theangry-skills v2 gateway autostart-remove --gateway-dir "$GATEWAY_DIR" --json
+./bin/thehivecomb v2 gateway autostart-remove --gateway-dir "$GATEWAY_DIR" --json
 ```
 
 This removes the login service. It does not delete your vault, gateway data, or TypeSafe key file.

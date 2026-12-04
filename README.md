@@ -1,6 +1,8 @@
-# TheAngrySkills
+# TheHiveComb
 
-Having a skill installed doesn’t mean your agent will look for it. TheAngrySkills gives Claude Code, Codex, OpenClaw, and Hermes a local skill vault their agents can search and load from on demand. An optional hint can suggest a skill before an agent answers.
+**One skill library for every agent you run.** Formerly TheAngrySkills: the old `theangry-skills` command still works, and `thehivecomb` (or `comb`) is the new one.
+
+Having a skill installed doesn’t mean your agent will look for it. TheHiveComb gives Claude Code, Codex, OpenClaw, and Hermes a local skill vault their agents can search and load from on demand. An optional hint can suggest a skill before an agent answers.
 
 In a Claude Code benchmark on requests with a matching skill, the agent loaded the right one on **2 of 77 requests without a hint** and **51 of 77 with one**. [See the benchmark and live results](#why-a-hint).
 
@@ -23,7 +25,7 @@ You need Git, Node.js 26 with npm, Apple’s Command Line Tools, and a working h
 
 ## Quick start: watch a skill load
 
-After connecting a host with the guide’s sample vault, start a fresh session. Ask the agent to find and load `meeting-checklist` from TheAngrySkills. Look for a successful MCP `load` or OpenClaw `vault_load` that returns the skill, not just an answer in checklist form.
+After connecting a host with the guide’s sample vault, start a fresh session. Ask the agent to find and load `meeting-checklist` from TheHiveComb. Look for a successful MCP `load` or OpenClaw `vault_load` that returns the skill, not just an answer in checklist form.
 
 If you enabled the TypeSafe gateway hint, try the [prompt check](docs/install.md#check-the-prompt-path) next. It shows how to distinguish a working connection, a prompt reaching the gateway, a recommendation, and an actual skill load.
 

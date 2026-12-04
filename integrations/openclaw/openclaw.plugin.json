@@ -1,7 +1,7 @@
 {
   "id": "theangry-skills",
-  "name": "TheAngrySkills vault",
-  "description": "Search and load skills from the operator's TheAngrySkills vault through the local gateway, hint the right skill before each turn with the agent's decision model, and record each load in OpenClaw's own skill memory.",
+  "name": "TheHiveComb",
+  "description": "Search and load skills from the operator's TheHiveComb vault through the local gateway, hint the right skill before each turn with the agent's decision model, and record each load in OpenClaw's own skill memory.",
   "categories": [
     "developer-tools"
   ],

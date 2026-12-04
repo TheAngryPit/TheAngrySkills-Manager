@@ -1,7 +1,7 @@
 {
-  "name": "theangry-skills",
+  "name": "thehivecomb",
   "version": "0.1.0",
-  "description": "OpenClaw plugin: native vault_search, vault_load, vault_read and vault_usage tools backed by the TheAngrySkills gateway.",
+  "description": "OpenClaw plugin: native vault_search, vault_load, vault_read and vault_usage tools backed by the TheHiveComb gateway.",
   "type": "module",
   "private": true,
   "openclaw": { "extensions": ["./index.js"] }

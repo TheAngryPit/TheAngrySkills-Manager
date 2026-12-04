@@ -377,9 +377,9 @@ function parseHandoffArgs(argv: string[]): ParsedHandoffArgs {
 
 function writeUsage(message: string): void {
   process.stderr.write(`${message}\n\n`);
-  process.stderr.write("Usage: theangry-skills inventory --json [--no-default-roots] [--source-manifest [provider-id=]<path>] [--native-security-evidence <path>] [--provenance-ledger <path>] [--codex-root <path>] [--agents-root <path>] [--claude-root <path>] [--project-root <path>] [--plugin-root <path>] [--custom-root [label=]<path>]\n");
-  process.stderr.write("       theangry-skills handoff --json [inventory root/evidence flags] [--npx-command <executable>] [--npx-arg <arg>] [--npx-cwd <path>]\n");
-  process.stderr.write("       theangry-skills proof --json [inventory root/evidence flags] [--output <path>]\n");
+  process.stderr.write("Usage: thehivecomb inventory --json [--no-default-roots] [--source-manifest [provider-id=]<path>] [--native-security-evidence <path>] [--provenance-ledger <path>] [--codex-root <path>] [--agents-root <path>] [--claude-root <path>] [--project-root <path>] [--plugin-root <path>] [--custom-root [label=]<path>]\n");
+  process.stderr.write("       thehivecomb handoff --json [inventory root/evidence flags] [--npx-command <executable>] [--npx-arg <arg>] [--npx-cwd <path>]\n");
+  process.stderr.write("       thehivecomb proof --json [inventory root/evidence flags] [--output <path>]\n");
 }
 
 main(process.argv.slice(2))
